@@ -1,0 +1,403 @@
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOutAndShrink {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+}
+
+@keyframes floatContinuous {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes fadeInThenFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    15% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+@keyframes fadeInContinuousFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    15% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-20px);
+    }
+    85% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes fadeInThenFloatDelayed {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    30% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* //IM SO PROUD OF THIS */
+@keyframes burn {
+    0% {
+        opacity: 1;
+        transform: scale(1) rotateZ(0deg);
+        color: #ffffff;
+        text-shadow: 0 0 10px rgba(255, 100, 0, 0.8);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.1) rotateZ(2deg);
+        color: #ff6400;
+        text-shadow: 0 0 20px rgba(255, 100, 0, 1), 0 0 30px rgba(255, 50, 0, 0.8);
+    }
+    75% {
+        opacity: 0.3;
+        transform: scale(0.9) rotateZ(-2deg);
+        color: #ff3300;
+        text-shadow: 0 0 25px rgba(255, 50, 0, 1), 0 0 40px rgba(255, 0, 0, 0.6);
+        filter: blur(2px);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) rotateZ(5deg);
+        color: #000000;
+        text-shadow: 0 0 0px rgba(0, 0, 0, 0);
+        filter: blur(5px);
+    }
+}
+
+@keyframes scaleOutSlowly {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+
+body{
+    background-color: black;
+    text-align: center;
+    justify-content: center;
+}
+
+h1{
+    color: white;
+    font-size: 30px;
+    margin-top: 100px;
+    opacity: 0;
+    animation: fadeIn 1s ease-in forwards;
+    animation-delay: 1s;
+}
+
+h2{
+    color: white;
+    font-size: 50px;
+    margin-top: 20px;
+    border-bottom: 1px solid white;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0;
+    animation: fadeIn 1s ease-in forwards;
+    animation-delay: 3s;
+}
+
+.input-container {
+    opacity: 0;
+    animation: fadeIn 1s ease-in forwards;
+    animation-delay: 5s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+}
+
+.input-label {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 20px;
+    max-width: 500px;
+}
+
+.input-box {
+    width: 500px;
+    height: 50px;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid white;
+    background-color: #1a1a1a;
+    color: white;
+    resize: vertical;
+}
+
+.response-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+}
+
+.response-container.active {
+    display: flex;
+}
+
+.user-answer {
+    color: white;
+    font-size: 24px;
+    max-width: 600px;
+    margin-bottom: 40px;
+    animation: fadeInThenFloat 4s ease-in-out forwards;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.user-answer.burning {
+    animation: burn 2s ease-in-out forwards !important;
+}
+
+.response-message {
+    color: #888;
+    font-size: 28px;
+    max-width: 500px;
+    margin-top: 20px;
+    animation: fadeInThenFloatDelayed 4s ease-in-out forwards;
+}
+
+.hidden-state .intro-header,
+.hidden-state .input-container {
+    animation: fadeOutAndShrink 1s ease-out forwards !important;
+}
+
+.ready-text {
+    color: white;
+    font-size: 28px;
+    margin-top: 60px;
+    margin-bottom: 40px;
+    animation: fadeInThenFloatDelayed 4s ease-in-out forwards;
+    animation-delay: 0.5s;
+}
+
+.choice-buttons {
+    display: flex;
+    gap: 40px;
+    margin-top: 30px;
+    animation: fadeInThenFloatDelayed 4s ease-in-out forwards;
+    animation-delay: 1s;
+}
+
+.choice-btn {
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+    font-size: 18px;
+    padding: 20px 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+.choice-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.choice-btn.animating {
+    animation: scaleOutSlowly 2s ease-in-out forwards;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+.ready-text.fading,
+.choice-buttons.fading {
+    animation: fadeOut 1s ease-in-out forwards;
+}
+
+.final-response-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    background-color: black;
+}
+
+.final-response-container.active {
+    display: flex;
+}
+
+.final-response-container.fading {
+    animation: fadeOut 1s ease-in-out forwards;
+}
+
+.final-text {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 40px;
+    animation: fadeIn 1s ease-in forwards;
+}
+
+.yes-header {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 30px;
+    animation: fadeInThenFloat 1.5s ease-in-out forwards;
+}
+
+.yes-subheader {
+    color: #ccc;
+    font-size: 22px;
+    margin-bottom: 40px;
+    animation: fadeInThenFloat 1.5s ease-in-out 0.3s forwards;
+    border: none !important;
+}
+
+.quote-placeholder {
+    color: #ff6400;
+    font-size: 24px;
+    max-width: 700px;
+    margin-bottom: 40px;
+    font-style: italic;
+    animation: fadeInThenFloat 1.5s ease-in-out 0.6s forwards;
+}
+
+.no-header {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 30px;
+    animation: fadeInThenFloat 1.5s ease-in-out forwards;
+}
+
+.no-subheader {
+    color: #ccc;
+    font-size: 22px;
+    margin-bottom: 40px;
+    animation: fadeInThenFloat 1.5s ease-in-out 0.3s forwards;
+    border: none !important;
+}
+
+.congratulations-text {
+    color: #ccc;
+    font-size: 18px;
+    max-width: 600px;
+    margin-bottom: 60px;
+    animation: fadeInThenFloat 1.5s ease-in-out 0.9s forwards;
+}
+
+.refresh-box {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 20px 30px;
+    max-width: 550px;
+    border-radius: 16px;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    animation: fadeInThenFloat 1.5s ease-in-out 1.2s forwards;
+}
+
+.restart-btn {
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+    font-size: 16px;
+    padding: 15px 35px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    animation: fadeInThenFloat 1.5s ease-in-out 1.2s forwards;
+}
+
+.restart-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.final-answer {
+    color: white;
+    font-size: 24px;
+    max-width: 600px;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    animation: fadeInThenFloat 4s ease-in-out 0.5s forwards;
+}

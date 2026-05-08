@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LetGo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="intro-header">
+        <h1>Seems like you're holding on to something...</h1>
+        <h2>Let's unpack that...</h2>
+    </div>
+    
+    <div class="input-container">
+        <p class="input-label">
+            What's been on your mind lately? Don't be afraid to get deep. 
+            <br><em>Press enter when done</em>
+        </p>
+        <textarea class="input-box" placeholder="Share your thoughts..."></textarea>
+    </div>
+
+    <div class="response-container">
+        <p class="user-answer"></p>
+        <p class="response-message"></p>
+        <p class="ready-text">Ready to let it go?</p>
+        <div class="choice-buttons">
+            <button class="choice-btn yes-btn">Burn It</button>
+            <button class="choice-btn no-btn">Keep It</button>
+        </div>
+    </div>
+
+    <div class="yes-container final-response-container">
+        <h1 class="yes-header">Good job! That must feel like a weight lifted off your shoulders.</h1>
+        <h2 class="yes-subheader">This quote should help you address how you are feeling:</h2>
+        <p class="quote-placeholder"></p>
+        <div class="refresh-box">Click to play Let Go Again</div>
+    </div>
+    
+    <div class="no-container final-response-container">
+        <h1 class="no-header">It's okay, healing takes time.</h1>
+        <h2 class="no-subheader">Here is a quote that should reassure you of this.</h2>
+        <p class="quote-placeholder"></p>
+        <div class="refresh-box">Click to play Let Go Again</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
